@@ -18,6 +18,16 @@
             "socket-name": "/var/run/kea/dhcp6-ctrl-socket"
 {% endif %}
         },
+{% if keep_expired_leases is vyos_defined and keep_expired_leases != 0 %}
+        "expired-leases-processing": {
+            "reclaim-timer-wait-time": 10,
+            "flush-reclaimed-timer-wait-time": 25,
+            "hold-reclaimed-time": {{ keep_expired_leases }},
+            "max-reclaim-leases": 100,
+            "max-reclaim-time": 250,
+            "unwarned-reclaim-cycles": 5
+        },
+{% endif %}
         "lease-database": {
             "type": "memfile",
             "persist": true,

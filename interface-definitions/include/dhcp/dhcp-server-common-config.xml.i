@@ -228,6 +228,20 @@
     <valueless/>
   </properties>
 </leafNode>
+<leafNode name="keep-expired-leases">
+  <properties>
+    <help>Keep expired leases in the database after being released in seconds. Allows to reserve leases for reboots</help>
+    <valueHelp>
+      <format>u32</format>
+      <description>Expired leases hold timer in seconds</description>
+    </valueHelp>
+    <constraint>
+      <validator name="numeric" argument="--range 0-31556952"/>
+    </constraint>
+    <constraintErrorMessage>Expired leases hold timer must be between 0 and 31556952 (365 days)</constraintErrorMessage>
+  </properties>
+  <defaultValue>0</defaultValue>
+</leafNode>
 #include <include/listen-address-ipv4.xml.i>
 #include <include/listen-interface-multi-broadcast.xml.i>
 <tagNode name="shared-network-name">
